@@ -1,0 +1,16 @@
+// The 40px primary title bar shared by every dialog: <mat-toolbar color="primary" class="app-dialog-toolbar">.
+// Its hover colour comes from the theme (_app-theme.scss).
+.mat-toolbar.app-dialog-toolbar {
+  font-size: 1rem;
+  height: 40px;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 0;
+
+  // 40 x 40 icon links (back / forward / close) in the bar.
+  a {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+}

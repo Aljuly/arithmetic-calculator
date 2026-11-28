@@ -1,4 +1,4 @@
-<mat-toolbar color="primary">
+<mat-toolbar color="primary" class="app-dialog-toolbar">
   <span>User profile</span>
   <span class="spacer"></span>
   <button mat-icon-button class="close" mat-button (click)="onEscape()">
@@ -39,7 +39,7 @@
       <mat-form-field>
         <input matInput id="login" placeholder="Login" formControlName="login" [value]="login.value"
           (keydown.enter)="toAnotherField($event, 'firstName')">
-        <mat-error *ngIf="login.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="login.hasError('required')">Login is required</mat-error>
         <mat-error *ngIf="login.hasError('dontUniqueUsername')">Login already exists</mat-error>
       </mat-form-field>
     </mat-grid-tile>
@@ -47,21 +47,21 @@
       <mat-form-field>
         <input matInput id="firstName" placeholder="First name" formControlName="firstName"
           [value]="firstName.value" (keydown.enter)="toAnotherField($event, 'lastName')">
-        <mat-error *ngIf="firstName.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="firstName.hasError('required')">First name is required</mat-error>
       </mat-form-field>
     </mat-grid-tile>
     <mat-grid-tile colspan="2" rowspan="1">
       <mat-form-field>
         <input matInput id="lastName" placeholder="Last name" formControlName="lastName"
           [value]="lastName.value" (keydown.enter)="toAnotherField($event, 'email')">
-        <mat-error *ngIf="lastName.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="lastName.hasError('required')">Last name is required</mat-error>
       </mat-form-field>
     </mat-grid-tile>
     <mat-grid-tile colspan="2" rowspan="1">
       <mat-form-field>
         <input type="email" matInput id="email" placeholder="User email" formControlName="email"
           [value]="email.value" (keydown.enter)="toAnotherField($event, 'password')">
-        <mat-error *ngIf="email.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="email.hasError('required')">E-mail is required</mat-error>
         <mat-error *ngIf="email.hasError('email')">E-mail is invalid</mat-error>
         <mat-error *ngIf="email.hasError('dontUniqueEmail')">E-mail already exists</mat-error>
       </mat-form-field>
@@ -111,7 +111,7 @@
   </mat-grid-list>
   <mat-dialog-actions fxLayout="row">
     <span class="spacer"></span>
-    <button mat-raised-button mat-dialog-close color="warn"
+    <button mat-raised-button mat-dialog-close
       [matTooltip]="isNewUser ? 'Cancel adding user' : 'Cancel updating user'" matTooltipShowDelay="500"
       matTooltipHideDelay="300">
       <mat-icon>cancel</mat-icon>
