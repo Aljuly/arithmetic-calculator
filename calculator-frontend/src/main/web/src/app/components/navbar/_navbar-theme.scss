@@ -11,5 +11,25 @@
     .app-navbar, .app-navbar-header {
       background: mat-color($primary);
     }
+
+    // Login keeps the toolbar's contrast text (accent text on primary is 2.1:1 in the light theme);
+    // the accent shows in the border only.
+    .login-button {
+      border-color: mat-color($accent);
+    }
+
+    // Current section in the mobile drawer.
+    .sidenav .active-link {
+      background: mat-color($foreground, divider);
+      font-weight: 500;
+    }
+  }
+
+  // Breadcrumb trail sits on the primary header band.
+  app-breadcrumb {
+    .breadcrumb a,
+    .breadcrumb li + li:before {
+      color: mat-color($primary, default-contrast);
+    }
   }
 }

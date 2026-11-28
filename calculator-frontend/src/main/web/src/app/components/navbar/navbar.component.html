@@ -2,7 +2,7 @@
   <mat-sidenav #drawer class="sidenav" mode="over" opened="false">
     <mat-toolbar color="primary">Menu</mat-toolbar>
     <mat-nav-list>
-      <a mat-list-item *ngFor="let key of sectionKeys" [routerLink]="key">{{ sections[key] }}</a>
+      <a mat-list-item *ngFor="let key of sectionKeys" [routerLink]="key" routerLinkActive="active-link">{{ sections[key] }}</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>
@@ -20,12 +20,12 @@
         mat-button
         class="app-button"
         routerLink="/"
-        aria-label="Angular Material"
+        aria-label="Uniportal home"
       >
         <img
           class="app-logo-img"
           src="../../../assets/img/logo_big.png"
-          alt="angular"
+          alt=""
         />
         <span>Uniportal</span>
       </a>
@@ -45,7 +45,6 @@
         mat-button
         *ngIf="!authService.isLoggedIn()"
         class="app-button login-button"
-        color="accent"
         aria-label="Login function button"
         (click)="onLogin()"
       >
