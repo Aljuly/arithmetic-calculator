@@ -19,8 +19,12 @@
     width: 100%;
   }
   
+  .avatar-col {
+    width: 35%;
+  }
+  
   .avatar {
-    widows: 35%;
+    width: calc(100% - 10px);
     margin: 5px;
   }
   
@@ -58,6 +62,7 @@
         margin-left: 5px;
         font-size: 14px;
         a{
+          color: inherit;
           @include longText(160px);
         }
       }

@@ -53,3 +53,10 @@ code {
   vertical-align: middle;
 }
 
+
+// Page messages from AlertService (colours in _app-theme.scss).
+.alert {
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 20px;
+}

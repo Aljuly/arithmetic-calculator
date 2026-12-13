@@ -11,7 +11,7 @@
   $exportBackgroundOpacity: if($is-dark-theme, 0.06, 0.03);
 
   .app-markdown-a {
-    color: mat-color($primary);
+    color: app-link-color($theme);
   }
 
   .app-markdown-pre {

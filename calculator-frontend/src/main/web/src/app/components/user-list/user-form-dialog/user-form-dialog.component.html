@@ -9,7 +9,7 @@
       <mat-form-field>
         <input matInput placeholder="User name" [ngModel]="isNewUser ? '' : currentUser.login" name="username"
           #usernameInput="ngModel" required>
-        <mat-error *ngIf="usernameInput.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="usernameInput.hasError('required')">User name is required</mat-error>
       </mat-form-field>
 
       <!-- <mat-form-field>
@@ -25,14 +25,14 @@
       <mat-form-field>
         <input type="email" matInput placeholder="User email" [ngModel]="isNewUser ? '' : currentUser.email"
           name="email" email (input)="confirmEmail.control.markAsTouched()" #email="ngModel" required>
-        <mat-error *ngIf="email.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="email.hasError('required')">E-mail is required</mat-error>
         <mat-error *ngIf="!email.hasError('required')">E-mail is invalid</mat-error>
       </mat-form-field>
 
       <mat-form-field>
         <input type="email" matInput placeholder="Confirm user email" [ngModel]="isNewUser ? '' : currentUser.email"
           name="confirmEmail" confirmEqual="email" email #confirmEmail="ngModel" required>
-        <mat-error *ngIf="confirmEmail.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="confirmEmail.hasError('required')">Confirm the e-mail</mat-error>
         <mat-error *ngIf="confirmEmail.hasError('notEqual') 
                           && !confirmEmail.hasError('required')">E-mail
           not equal</mat-error>
@@ -69,13 +69,13 @@
       <mat-form-field>
         <input matInput placeholder="First name" [ngModel]="isNewUser ? '' : currentUser.firstName" name="firstName"
           #firstNameInput="ngModel" required>
-        <mat-error *ngIf="firstNameInput.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="firstNameInput.hasError('required')">First name is required</mat-error>
       </mat-form-field>
 
       <mat-form-field>
         <input matInput placeholder="Last name" [ngModel]="isNewUser ? '' : currentUser.lastName" name="lastName"
           #lastNameInput="ngModel" required>
-        <mat-error *ngIf="lastNameInput.hasError('required')">Field mustn't be empty</mat-error>
+        <mat-error *ngIf="lastNameInput.hasError('required')">Last name is required</mat-error>
       </mat-form-field>
 
       <!-- <mat-form-field>
@@ -92,7 +92,7 @@
 
     </div>
 
-    <h4>Administartive information</h4>
+    <h4>Administrative information</h4>
     <mat-form-field id="roles">
       <mat-select placeholder="Roles" [formControl]="selectedRoles" multiple name="roles">
         <mat-option *ngFor="let role of allRoles" [value]="role">{{role.name}}</mat-option>
@@ -120,7 +120,7 @@
 
   </mat-dialog-content>
   <mat-dialog-actions fxLayout="row" fxLayoutAlign="center">
-    <button mat-raised-button mat-dialog-close color="warn" disableRipple="false"
+    <button mat-raised-button mat-dialog-close disableRipple="false"
       [matTooltip]="isNewUser ? 'Cancel adding user' : 'Cancel updating user'" matTooltipShowDelay="500"
       matTooltipHideDelay="300" fxFlexOffset="2em">
       <mat-icon>cancel</mat-icon>

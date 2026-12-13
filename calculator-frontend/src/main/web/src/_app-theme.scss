@@ -6,6 +6,13 @@
 @import './styles/svg-theme';
 @import './styles/tables-theme';
 
+// Text colour for links and primary-coloured text on the page background.
+// Primary 500 is too dark to read on the dark theme's background (2.1:1), so the dark theme uses primary 100.
+@function app-link-color($theme) {
+  $primary: map-get($theme, primary);
+  @return if(map-get($theme, is-dark), mat-color($primary, 100), mat-color($primary));
+}
+
 // Styles for the app that are based on the current theme.
 @mixin material-app-theme($theme) {
   $primary: map-get($theme, primary);
@@ -13,6 +20,7 @@
   $warn: map-get($theme, warn);
   $background: map-get($theme, background);
   $foreground: map-get($theme, foreground);
+  $link: app-link-color($theme);
 
   .app-background {
     background: mat-color($background, background);
@@ -21,6 +29,7 @@
 
   .app-primary-header {
     background: mat-color($primary);
+    color: mat-color($primary, default-contrast);
 
     h1 {
       color: mat-color($primary, default-contrast);
@@ -30,6 +39,52 @@
   .app-footer {
     background: mat-color($primary);
     color: mat-color($primary, default-contrast);
+  }
+
+  // Dialog title bars (see styles/_dialog.scss): hover follows the theme's primary.
+  .app-dialog-toolbar a:hover {
+    background-color: mat-color($primary, darker);
+  }
+
+  // Close button of the contact-me panel.
+  app-contact-me .x-button:hover {
+    background: mat-color($foreground, divider);
+  }
+
+  // Page messages from AlertService. Both fills keep white text at 4.5:1 or more.
+  $success: mat-palette($mat-green, 800);
+
+  .alert-success {
+    background: mat-color($success);
+    color: mat-color($success, default-contrast);
+  }
+
+  .alert-danger {
+    background: mat-color($warn, 700);
+    color: mat-contrast($warn, 700);
+  }
+
+  @if map-get($theme, is-dark) {
+    // Primary text and focus indicators on the dark background use the readable primary tone.
+    .mat-button.mat-primary,
+    .mat-icon-button.mat-primary,
+    .mat-stroked-button.mat-primary {
+      color: $link;
+    }
+
+    .mat-form-field.mat-focused:not(.mat-form-field-invalid) {
+      .mat-form-field-ripple:not(.mat-accent):not(.mat-warn) {
+        background-color: $link;
+      }
+
+      .mat-form-field-label:not(.mat-accent):not(.mat-warn) {
+        color: $link;
+      }
+    }
+
+    .mat-input-element {
+      caret-color: $link;
+    }
   }
 
   @include app-site-markdown-theme($theme);

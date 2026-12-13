@@ -18,11 +18,17 @@
         </ng-container>
         <ng-container matColumnDef="controls">
           <th mat-header-cell *matHeaderCellDef>
-            <mat-icon (click)="onEditRole()">add</mat-icon>
+            <button mat-icon-button aria-label="Add role" (click)="onEditRole()">
+              <mat-icon>add</mat-icon>
+            </button>
           </th>
           <td mat-cell *matCellDef="let element">
-            <mat-icon (click)="onEditRole(element)">edit</mat-icon>
-            <mat-icon (click)="onDeleteRole(element)">delete</mat-icon>
+            <button mat-icon-button [attr.aria-label]="'Edit ' + element.name" (click)="onEditRole(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button [attr.aria-label]="'Delete ' + element.name" (click)="onDeleteRole(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
